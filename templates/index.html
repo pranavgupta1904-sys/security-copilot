@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+<title>Security Copilot</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="scanline"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◈</span>
+    <span class="brand-name">SECURITY COPILOT</span>
+  </div>
+  <div class="status"><span class="dot"></span> SYSTEM ONLINE</div>
+</header>
+
+<main class="wrap">
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="chat">01 · Ask</button>
+    <button class="tab-btn" data-tab="report">02 · Report</button>
+    <button class="tab-btn" data-tab="scan">03 · Scan</button>
+    <button class="tab-btn" data-tab="history">04 · History</button>
+  </nav>
+
+  <!-- CHAT PANEL -->
+  <section id="chat" class="panel active">
+    <h1>Ask about anything security-related</h1>
+    <p class="sub">Passwords, phishing, 2FA, safe browsing — plain-language answers, no jargon.</p>
+
+    <div id="chatLog" class="chat-log">
+      <div class="msg bot">Hi — I'm Security Copilot. Ask me anything about staying safe online.</div>
+    </div>
+
+    <form id="chatForm" class="input-row">
+      <input id="chatInput" type="text" placeholder="e.g. Is it safe to reuse passwords?" autocomplete="off" required>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- REPORT PANEL -->
+  <section id="report" class="panel">
+    <h1>Build a vulnerability report</h1>
+    <p class="sub">Add findings below. Copilot will turn them into a structured report.</p>
+
+    <form id="findingForm" class="finding-row">
+      <input id="issueInput" type="text" placeholder="Finding, e.g. No 2FA enabled" required>
+      <select id="severityInput">
+        <option>Low</option>
+        <option>Medium</option>
+        <option selected>High</option>
+        <option>Critical</option>
+      </select>
+      <button type="submit">+ Add</button>
+    </form>
+
+    <ul id="findingsList" class="findings-list"></ul>
+
+    <button id="generateBtn" class="generate-btn" disabled>Generate report</button>
+
+    <div id="reportOutput" class="report-output"></div>
+  </section>
+  <!-- SCAN PANEL -->
+  <section id="scan" class="panel">
+    <h1>Check a URL or file hash</h1>
+    <p class="sub">Real lookups against VirusTotal's threat-intel database, explained in plain language.</p>
+
+    <form id="scanForm" class="input-row">
+      <input id="scanInput" type="text" placeholder="Paste a URL, or an MD5 / SHA1 / SHA256 hash" autocomplete="off" required>
+      <button type="submit">Scan</button>
+    </form>
+
+    <div id="scanOutput" class="scan-output"></div>
+  </section>
+
+  <!-- HISTORY PANEL -->
+  <section id="history" class="panel">
+    <h1>Recent activity</h1>
+    <p class="sub">Pulled from your local database — nothing here is lost on refresh.</p>
+
+    <div id="historyOutput" class="history-output">
+      <p class="sub">Loading…</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
