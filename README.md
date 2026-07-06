@@ -1,5 +1,8 @@
 # Security Copilot — Beginner Build Guide
 
+
+🔗 **Live demo:** https://security-copilot.onrender.com 
+
 A small web app with four features:
 1. **Ask** — a chatbot that answers cybersecurity questions
 2. **Report** — turns a checklist of findings into a written vulnerability report
